@@ -160,9 +160,9 @@ function Recorder(el,{first=[],child='',onChange=()=>{}}){
  const order=[...new Set([...first.filter(l=>byLetter[l]),...LETTERS.map(r=>r[0])])],F=new Set(first.filter(l=>byLetter[l])).size;let i=0,who='',st=null,busy=false;
  const have=()=>order.filter(l=>V.cache[who]&&V.cache[who][l]).length;
  const nm=child?`<p class="for">Abetarja për: <b>${esc(child)}</b></p>`:'';
- function start(){el.innerHTML=`<div class="rc rc-start"><h2>Zëri yt në abetaren e fëmijës</h2>${nm}<p>Do të shohësh një figurë dhe një fjalë. Prek butonin e madh dhe thuaje fjalën. Janë 36 fjalë dhe mund të ndalesh kur të duash. Në fund e dërgon vetë, për shembull me WhatsApp.</p>
+ function start(){el.innerHTML=`<div class="rc rc-start"><h2>Zëri yt në abetaren e fëmijës</h2>${nm}<p>Zgjidh kush je dhe prek “Fillo”. Pastaj sheh një figurë dhe një fjalë, prek butonin e madh dhe thuaje fjalën. Janë 36 fjalë dhe mund të ndalesh kur të duash. Në fund e dërgon vetë, për shembull me WhatsApp.</p>
   <p class="q">Kush po flet?</p><div class="who">${['Gjyshja','Gjyshi','Mami','Babi'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('')}</div>
-  <label class="oth">Ose shkruaj emrin <input maxlength="24" autocomplete="off"></label><button type="button" class="go">Fillo</button><p class="msg" role="status"></p><p class="tiny">Zëri mbetet në këtë telefon derisa ta dërgosh ti.</p></div>`;
+  <label class="oth">Ose shkruaj emrin tënd <input maxlength="24" autocomplete="off"></label><button type="button" class="go">Fillo</button><p class="msg" role="status"></p><p class="tiny">Është falas. Zëri mbetet në këtë telefon derisa ta dërgosh ti.</p></div>`;
   const inp=el.querySelector('input'),go=el.querySelector('.go');const set=w=>{who=w.trim();el.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));if(who)msg('')};
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{inp.value='';set(b.dataset.w)});inp.oninput=()=>set(inp.value);
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};top();go.onclick=()=>{if(!who)return msg('Zgjidh më parë kush po flet.');const same=Object.keys(V.cache).filter(w=>w===who||w.startsWith(who+' ')&&/^\d+$/.test(w.slice(who.length+1)));same.length?ask(same):begin(go)}}
