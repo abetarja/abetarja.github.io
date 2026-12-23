@@ -1,6 +1,6 @@
 Third-party material used in Abetarja ime
 
-Pictures: Noto Emoji, Copyright Google LLC, Apache License 2.0, https://github.com/googlefonts/noto-emoji. Some pictures were combined or redrawn. Licence: https://www.apache.org/licenses/LICENSE-2.0
+Pictures: Noto Emoji, Copyright Google LLC, Apache License 2.0, https://github.com/googlefonts/noto-emoji. Some pictures were combined. The jacket, the pillow, the sack and the firefly were drawn for Abetarja ime with AI tools. Licence: https://www.apache.org/licenses/LICENSE-2.0
 
 == flag-icons ==
 The MIT License (MIT)
