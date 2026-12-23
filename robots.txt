@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abetarja.github.io/sitemap.xml
