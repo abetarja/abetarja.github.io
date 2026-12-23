@@ -164,10 +164,16 @@ function Recorder(el,{first=[],child='',onChange=()=>{}}){
   <label class="oth">Ose shkruaj emrin <input maxlength="24" autocomplete="off"></label><button type="button" class="go" disabled>Fillo</button><p class="msg" role="status"></p><p class="tiny">Zëri mbetet në këtë telefon derisa ta dërgosh ti.</p></div>`;
   const inp=el.querySelector('input'),go=el.querySelector('.go');const set=w=>{who=w.trim();el.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));go.disabled=!who};
   el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{inp.value='';set(b.dataset.w)});inp.oninput=()=>set(inp.value);
-  inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};top();go.onclick=async()=>{go.disabled=true;const AC=window.AudioContext||window.webkitAudioContext;if(!V.ac)V.ac=new AC();V.ac.resume&&V.ac.resume();
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};top();go.onclick=()=>{const same=Object.keys(V.cache).filter(w=>w===who||w.startsWith(who+' ')&&/^\d+$/.test(w.slice(who.length+1)));same.length?ask(same):begin(go)}}
+ // the same name is already on this phone: two grandmothers must not share one voice
+ function ask(same){const base=who;el.innerHTML=`<div class="rc rc-ask"><h2>A është ky zëri yt?</h2><p>Në këtë telefon ka tashmë një zë me emrin ${esc(base)}.</p>${same.map((w,k)=>`<div class="ask1"><p><b>${esc(w)}</b>, ${Object.keys(V.cache[w]).length} nga 36</p><div class="nav"><button type="button" data-h="${k}">Dëgjoje</button><button type="button" data-y="${k}">Po, vazhdo</button></div></div>`).join('')}<button type="button" class="more no">Jo, jam dikush tjetër</button><p class="msg" role="status"></p></div>`;top();
+  el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{V.cur=same[b.dataset.h];const l=order.find(l=>V.has(l));if(l)V.play(l)});
+  el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{who=same[b.dataset.y];begin(b)});
+  el.querySelector('.no').onclick=e=>{let k=2;while(V.cache[base+' '+k])k++;who=base+' '+k;begin(e.currentTarget)}}
+ async function begin(go){go.disabled=true;const AC=window.AudioContext||window.webkitAudioContext;if(!V.ac)V.ac=new AC();V.ac.resume&&V.ac.resume();
    if(!navigator.mediaDevices||!window.MediaRecorder){go.disabled=false;return msg('Ky shfletues nuk regjistron dot. Hape këtë faqe në Safari ose Chrome.')}
    try{st=await mic()}catch(e){go.disabled=false;return msg(e.name==='NotFoundError'?'Nuk u gjet mikrofon në këtë pajisje.':'Mikrofoni është i bllokuar për këtë faqe. Prek shenjën e vogël pranë adresës lart, lejo mikrofonin dhe hape faqen përsëri. Nëse nuk e gjen, kërko ndihmë nga familja.')}
-   i=Math.max(0,order.findIndex(l=>!(V.cache[who]&&V.cache[who][l])));if(have()===36)return done();word()}}
+   i=Math.max(0,order.findIndex(l=>!(V.cache[who]&&V.cache[who][l])));if(have()===36)return done();word()}
  const top=()=>{const h=el.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});if(el.getBoundingClientRect().top<0)scrollTo(0,0)}};const mic=()=>navigator.mediaDevices.getUserMedia({audio:true});const live=()=>st&&st.getTracks().some(t=>t.readyState==='live');const off=()=>{if(st)st.getTracks().forEach(t=>t.stop())};
  const msg=t=>{const m=el.querySelector('.msg');if(m){m.textContent=t;const r=m.getBoundingClientRect();if(t&&r.bottom>innerHeight)m.scrollIntoView({block:'center'})}};
  function word(){const r=byLetter[order[i]],got=V.cache[who]&&V.cache[who][r[0]];
