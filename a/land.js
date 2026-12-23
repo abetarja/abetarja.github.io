@@ -1,5 +1,5 @@
 const T=window.T,H=new URLSearchParams(location.hash.slice(1));
-const S={name:cleanName(H.get('n')||'')||'',sex:/^[mf]$/.test(H.get('s'))?H.get('s'):'',lang:T.home,gm:'gjyshe',gp:'gjysh',paper:defPaper()};
+const S={name:cleanName(H.get('n')||'')||'',sex:/^[mf]$/.test(H.get('s'))?H.get('s'):'',lang:document.documentElement.lang==='sq'?({de:'de',it:'it',fr:'fr'})[navigator.language.slice(0,2)]||'en':T.home,nl:document.documentElement.lang,gm:'gjyshe',gp:'gjysh',paper:defPaper()};
 const eff=()=>({...S,sex:S.sex||'f',name:S.name.trim()||(S.sex==='m'?'Dritan':'Shqipe'),gm:S.gm.trim()||'gjyshe'});
 const pages=s=>[P.name(s),P.letters(s),P.letter(s,'gm'),P.chart(s)].map(h=>h.replace('>Abetarja ime</footer>','>abetarja.github.io</footer>'));
 function draw(){const s=eff(),pp=pages(s);$('#pv').className=s.paper==='Letter'?'pv letter':'pv';$('#pv').innerHTML=pp.map(h=>sheet(h,s.paper)).join('');fit();names(s);
