@@ -16,3 +16,4 @@ fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}legend{font:400 32px/1 C
 @media(max-width:359px){.two .c{font-size:20px}}
 #msg a{font-family:Calb;display:inline-block;padding:8px 0}
 @media print{body{display:none}}
+@media(max-width:480px){.top nav{gap:0 9px}.top nav a{font-size:14px}}@media(max-width:370px){.top nav{gap:0 7px}.top nav a{font-size:13px}}
