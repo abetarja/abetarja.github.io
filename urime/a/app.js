@@ -20,7 +20,7 @@ function tick(T){raf=0;const d=Math.min(.04,(T-last)/1000||.016);last=T;g.clearR
   else if(p.k==='cf'){g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.cos(p.a*7));g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);g.restore()}
   else if(p.k==='he')heart(p.x,p.y,p.s*.8);
   else if(p.k==='st'){g.beginPath();for(let i=0;i<8;i++){const a=p.r+i*.785,R=i%2?p.s*.36:p.s;g.lineTo(p.x+Math.cos(a)*R,p.y+Math.sin(a)*R)}g.fill()}
-  else{const z=p.s*Math.min(1,p.a*4);for(let i=0;i<6;i++){g.beginPath();g.arc(p.x+Math.cos(p.r+i*1.047)*z*.75,p.y+Math.sin(p.r+i*1.047)*z*.75,z*.6,0,7);g.fill()}g.fillStyle='#F9B233';g.beginPath();g.arc(p.x,p.y,z*.48,0,7);g.fill()}}
+  else{const z=p.s*Math.max(0,Math.min(1,p.a*4));for(let i=0;i<6;i++){g.beginPath();g.arc(p.x+Math.cos(p.r+i*1.047)*z*.75,p.y+Math.sin(p.r+i*1.047)*z*.75,z*.6,0,7);g.fill()}g.fillStyle='#F9B233';g.beginPath();g.arc(p.x,p.y,z*.48,0,7);g.fill()}}
  g.globalAlpha=1;g.globalCompositeOperation='source-over';if(P.length||auto||o==='ny'&&!calm)go()}
 function go(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now();go()}else if(AC)AC.suspend();if(!document.hidden&&AC&&playing)AC.resume()});
 // ---------- a small music box. All three tunes are old enough to belong to everyone ----------
