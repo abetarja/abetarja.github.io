@@ -23,14 +23,15 @@ async function unseal(m){let s=await key(m.round);if(s===0){await new Promise(r=
 const now=new Date(),YR0=now.getFullYear()+(now.getMonth()>5?1:0),EVE=()=>new Date(YR0,11,31,20).getTime();let kind=1,when='eve',fixed=0,fy=0,cur=null,mine='',plain='',tick=0,busy=false;
 // the page was built for one year. If it gets old, the words move on with the calendar
 let YR=String(D.y);const setY=y=>{y=String(y);if(y===YR)return;const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();)if(n.parentNode.closest('.mk,.stamp'))n.data=n.data.split(YR).join(y);document.title=document.title.split(YR).join(y);YR=y};setY(YR0);
-const F=$('#f'),due=()=>fixed?timeOf(fixed):when==='eve'?EVE():when==='try'?Date.now()+12e4:(v=>{const p=v.split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2],8).getTime():NaN})(F.day.value);
-const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);F.day.min=iso(new Date(Date.now()+DAY));F.day.max=iso(new Date(Date.now()+730*DAY));
+const F=$('#f'),due=()=>fixed?timeOf(fixed):when==='eve'?EVE():when==='try'?Date.now()+12e4:(v=>{const p=v.split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2],...(F.time.value||'8:00').split(':').map(Number)).getTime():NaN})(F.day.value);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);F.day.min=iso(new Date());F.day.max=iso(new Date(Date.now()+730*DAY));
 function form(){setY(fixed?fy:YR0);say('#h1',kind?put(X.h1,{y:YR}):X.h1l);document.body.dataset.v='make';clearInterval(tick);document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kind));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===when));show('#pq',kind);show('#lq',!kind);show('#dl',when==='day'&&!fixed);show('#wh',!fixed);show('#tog',kind&&!fixed);show('#inv',fixed);const d=due();
  if(fixed)say('#inv',put(X.inv,{d:nice(d),h:clock(d)}));say('#opn',isNaN(d)?'':put(X.opens,{d:nice(d),h:clock(d)}));mark(isNaN(d)?EVE():d);names(F.to.value,F.from.value);count()}
 function names(a,b){say('#eto',a||(kind?X.all:''));say('#efr',b);show('#pto',a||kind);show('#pfr',b)}
 function mark(ms){say('#pm1',nice(ms,{day:'numeric',month:'short'}).replace('.','').toUpperCase());say('#pm2',nice(ms,{year:'numeric'}))}
 function count(){const n=F.msg.value.length;say('#left',n>600?put(X.left,{n:800-n}):'')}
-F.oninput=()=>{names(clean(F.to.value,24),clean(F.from.value,24));count();say('#ms','');if(when==='day')say('#opn',isNaN(due())?'':put(X.opens,{d:nice(due()),h:clock(due())}))};F.day.onchange=()=>form();F.onsubmit=e=>e.preventDefault();
+F.oninput=()=>{names(clean(F.to.value,24),clean(F.from.value,24));count();say('#ms','');if(when==='day')say('#opn',isNaN(due())?'':put(X.opens,{d:nice(due()),h:clock(due())}))};// today is fine too: if that hour has already passed, the next full hour is offered
+F.day.onchange=()=>{const n=new Date();if(F.day.value===iso(n)&&due()<Date.now()+6e4){n.setMinutes(60,0,0);F.time.value=F.day.value===iso(n)?String(n.getHours()).padStart(2,'0')+':00':'23:59'}form()};F.time.onchange=()=>form();F.onsubmit=e=>e.preventDefault();
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kind=+b.dataset.k;form()});document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{when=b.dataset.w;form();if(when==='day')F.day.focus()});
 const words=()=>kind?[...document.querySelectorAll('#pq textarea')].map(t=>line(t.value,120)):[tidy(F.msg.value,800)];
 const both=(q,a)=>a.map((x,i)=>x?(kind?q[i]+'\n':'')+x:'').filter(Boolean).join('\n\n');
