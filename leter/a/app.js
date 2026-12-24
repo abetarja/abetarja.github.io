@@ -25,7 +25,7 @@ const now=new Date(),YR0=now.getFullYear()+(now.getMonth()>5?1:0),EVE=()=>new Da
 let YR=String(D.y);const setY=y=>{y=String(y);if(y===YR)return;const w=document.createTreeWalker(document.body,4);for(let n;n=w.nextNode();)if(n.parentNode.closest('.mk,.stamp'))n.data=n.data.split(YR).join(y);document.title=document.title.split(YR).join(y);YR=y};setY(YR0);
 const F=$('#f'),due=()=>fixed?timeOf(fixed):when==='eve'?EVE():when==='try'?Date.now()+12e4:(v=>{const p=v.split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2],8).getTime():NaN})(F.day.value);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);F.day.min=iso(new Date(Date.now()+DAY));F.day.max=iso(new Date(Date.now()+730*DAY));
-function form(){setY(fixed?fy:YR0);document.body.dataset.v='make';clearInterval(tick);document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kind));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===when));show('#pq',kind);show('#lq',!kind);show('#dl',when==='day'&&!fixed);show('#wh',!fixed);show('#inv',fixed);const d=due();
+function form(){setY(fixed?fy:YR0);say('#h1',kind?put(X.h1,{y:YR}):X.h1l);document.body.dataset.v='make';clearInterval(tick);document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===kind));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===when));show('#pq',kind);show('#lq',!kind);show('#dl',when==='day'&&!fixed);show('#wh',!fixed);show('#inv',fixed);const d=due();
  if(fixed)say('#inv',put(X.inv,{d:nice(d),h:clock(d)}));say('#opn',isNaN(d)?'':put(X.opens,{d:nice(d),h:clock(d)}));mark(isNaN(d)?EVE():d);names(F.to.value,F.from.value);count()}
 function names(a,b){say('#eto',a||(kind?X.all:''));say('#efr',b);show('#pto',a||kind);show('#pfr',b)}
 function mark(ms){say('#pm1',nice(ms,{day:'numeric',month:'short'}).replace('.','').toUpperCase());say('#pm2',nice(ms,{year:'numeric'}))}
@@ -58,4 +58,6 @@ function view(){const h=location.hash.slice(1).replace(/^([\w-]{200,}|i\.[0-9a-z
  if(h){cur=read(h);if(cur){const own=h===mine||!!(history.state&&history.state.m);if(h!==mine)plain='';mine=own?h:'';return envelope(own)}show('#bad',true)}cur=null;form()}
 // typed words are never thrown away without asking, and the chosen date follows into another language
 const dirty=()=>document.body.dataset.v==='make'&&words().some(Boolean);document.querySelectorAll('.top nav a').forEach(a=>a.addEventListener('click',()=>{if(cur||fixed)a.hash=location.hash||(fixed?'i.'+fixed.toString(36)+'.'+(fy-2000):'');a.target=dirty()?'_blank':''}));addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+// ?letter opens on the letter, with a date of your own
+if(/^\?letter\b/.test(location.search)&&!location.hash){kind=0;when='day'}
 addEventListener('hashchange',view);addEventListener('popstate',view);view();window.READY=1;
