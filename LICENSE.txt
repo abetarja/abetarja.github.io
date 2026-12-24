@@ -28,4 +28,5 @@ lamejs, qrcode-generator, the drand time lock and other parts made by others
 keep their own licences. This notice doesn't change them. The licences are
 listed in the licenses.txt files on the website.
 
-Questions, permission or a copy you have found: meta.marilo@gmail.com
+Questions, permission or a copy you have found: the address at the bottom of
+https://grandmaabc.github.io/
