@@ -1,0 +1,31 @@
+Copyright (c) 2026 Grandma's Voice Studio. All rights reserved.
+
+This repository is public only because the website is published from it.
+It is not open source, and no licence to reuse it is given.
+
+You may
+- open and use the website,
+- print the free pages for your own family or your own class,
+- share links to the website,
+- view and fork this repository on GitHub, as GitHub's Terms of Service allow.
+
+You may not, without written permission
+- copy the texts, translations, designs, mascots or code to another website, app, shop or product,
+- sell or rent them, changed or unchanged,
+- share access codes, personal links or bought files outside your own family,
+  or, for the class edition, outside your own class,
+- remove this notice.
+
+What we claim
+We claim what we wrote, chose, arranged and changed ourselves. AI tools helped
+to make most of the texts and translations, some pictures and the code. We say
+so on the page "AI and your privacy", and we don't claim more than the law
+gives us. Nothing here limits rights the law gives you.
+
+What isn't ours
+Noto Emoji (Apache License 2.0), the fonts (SIL Open Font License 1.1), jsPDF,
+lamejs, qrcode-generator, the drand time lock and other parts made by others
+keep their own licences. This notice doesn't change them. The licences are
+listed in the licenses.txt files on the website.
+
+Questions, permission or a copy you have found: meta.marilo@gmail.com

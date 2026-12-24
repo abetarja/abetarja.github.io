@@ -1,3 +1,17 @@
+# Our pages may be found and linked, but not collected to train AI models
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+Disallow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://abetarja.github.io/sitemap.xml

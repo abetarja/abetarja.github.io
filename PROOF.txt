@@ -1,0 +1,10 @@
+Proof of the originals, Grandma's Voice Studio
+
+On 24 December 2026 we kept a private list of 3947 source files of these
+websites and books, with the SHA-256 fingerprint of each file. The list itself
+has this fingerprint:
+
+9435eb485456b2e724093198ec889a3adc3c91f5675fd5407e46af85eb6652f2
+
+The list isn't public. If somebody copies our work, it shows which files we
+had on that day. Questions: meta.marilo@gmail.com
