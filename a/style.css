@@ -56,6 +56,7 @@ body{overflow-wrap:break-word}.seg{flex-wrap:wrap}.go,.sec,.pick,.btn{max-width:
 .tl button{width:max(112px,min(100%,5.5em))}@media(max-width:480px){.tl button{width:max(50% - 6px,min(100%,5.5em))}td:first-child{white-space:normal}.al td:first-child{overflow-wrap:break-word}}
 /* whose voice is this */
 .ask1{border:2px solid #1b1b1f;background:#fff;border-radius:18px;padding:12px 14px;margin:14px 0}.ask1 p{margin:0 0 10px}.ask1 .nav button:last-child{background:#1b1b1f;color:#fff}
+.door{font-size:16px;line-height:1.4;margin:0 0 18px;max-width:34em}.door a{color:inherit;display:inline-block;padding:2px 0}
 .pg{--w:210mm;--h:297mm;width:var(--w);height:var(--h);background:#fff;color:#1b1b1f;position:relative;overflow:hidden;font:5.2mm/1.4 Andika,sans-serif;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
 .letter .pg{--w:215.9mm;--h:279.4mm}
 .pg *{box-sizing:border-box;margin:0;padding:0}

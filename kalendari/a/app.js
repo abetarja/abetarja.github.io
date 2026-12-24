@@ -1,4 +1,4 @@
-const VER='7d5063a3';const $=(s,e=document)=>e.querySelector(s),J=JSON.parse($('#d').textContent),X=J.x,UI=J.l,ROOT=J.root,LS='family-calendar',INK='#16202B',RED='#C8321F',BLUE='#1B5EA6',SUNF=['US','CA','MX','BR','CO','PE','VE','GT','SV','HN','NI','PA','DO','PR','PH','CR','EC','BO'];
+const VER='72fc1aca';const $=(s,e=document)=>e.querySelector(s),J=JSON.parse($('#d').textContent),X=J.x,UI=J.l,ROOT=J.root,LS='family-calendar',INK='#16202B',RED='#C8321F',BLUE='#1B5EA6',SUNF=['US','CA','MX','BR','CO','PE','VE','GT','SV','HN','NI','PA','DO','PR','PH','CR','EC','BO'];
 let PRO=null,busy=false,PH={},IM={},HD={},pg=0;const now=new Date(),FIRST=2027,LAST=2031;
 const dst=()=>{let y=now.getFullYear(),m=now.getMonth()+1;if(m>8){y+=1;m=0}else if(m===1)m=0;if(y<FIRST){y=FIRST;m=0}return y>LAST?[LAST,0]:[y,m]};
 let S={a:J.a,b:J.b,ra:'',rb:'',la:'',lb:'',t:'',bd:[],y:dst()[0],m:dst()[1],p:/^(en-(US|CA)|es-(MX|US|CO|CL|VE|GT|CR|PA|SV|HN|NI|DO|PR))/.test(navigator.language)?'letter':'a4',w:''};
