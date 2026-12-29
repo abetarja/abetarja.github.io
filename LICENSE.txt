@@ -29,4 +29,4 @@ keep their own licences. This notice doesn't change them. The licences are
 listed in the licenses.txt files on the website.
 
 Questions, permission or a copy you have found: the address at the bottom of
-https://grandmaabc.github.io/
+https://nanatells.com/

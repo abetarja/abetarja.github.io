@@ -14,4 +14,4 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Sitemap: https://abetarja.github.io/sitemap.xml
+Sitemap: https://abetarja.nanatells.com/sitemap.xml
